@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Propose Day 💕</title>
+
+    <!-- Cute Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f8c8dc;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1.5s ease;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d81b60;
+        }
+
+        h2 {
+            color: #e91e63;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        button {
+            background: #f48fb1;
+            border: none;
+            padding: 12px 22px;
+            margin: 10px;
+            border-radius: 30px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        button:hover {
+            background: #ec407a;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="content">
+        <h1>Hello Faizan 🌷</h1>
+        <button onclick="showLetter()">Next ✨</button>
+    </div>
+
+    <script>
+        function showLetter() {
+            document.getElementById("content").innerHTML = `
+                <h1>My Dearest Faizan 🤍</h1>
+
+                <p>
+                    From the moment you walked into my life, something quietly beautiful began to grow.
+                    You became my comfort on hard days, my smile on ordinary ones, and the person I find
+                    myself thinking about without even trying.
+                </p>
+
+                <p>
+                    With you, conversations feel lighter, laughter feels warmer, and silence feels safe.
+                    I admire your kindness, your strength, and the way you make people feel valued.
+                </p>
+
+                <p>
+                    Somewhere along the way, my heart chose you — naturally and completely.
+                    I don’t know what the future holds, but I know I’d love discovering it with you,
+                    for whatever time we have together.
+                </p>
+
+                <p>
+                    When I think of you, everything feels a little magical — calm, sure,
+                    and softly beautiful.
+                </p>
+
+                <h2>Boyfriend Banoge? 🌸</h2>
+
+                <button onclick="finalPage()">Yes 💞</button>
+                <button onclick="finalPage()">Woh Toh Main Pehle Se Hoon 😌</button>
+            `;
+        }
+
+        function finalPage() {
+            document.getElementById("content").innerHTML = `
+                <h1>Congratulations 💗</h1>
+                <p>
+                    You have officially subscribed to spending time of
+                    <strong>Sukoon</strong> with<br>
+                    <strong>Amrita Sharma 🤍</strong>
+                </p>
+            `;
+        }
+
+        // Create floating hearts
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "🤍";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 400);
+    </script>
+
+</body>
+</html>
